@@ -11,6 +11,7 @@ import { MeasurementDetailPage } from "./pages/MeasurementDetailPage";
 import { MeasurementsPage } from "./pages/MeasurementsPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { ChatPage } from "./pages/ChatPage";
 import type { MeasurementDetail, MeasurementListItem } from "./types/api";
 
 function ProtectedApp() {
@@ -112,6 +113,7 @@ function ProtectedApp() {
           }
         />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/chat" element={<ChatPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

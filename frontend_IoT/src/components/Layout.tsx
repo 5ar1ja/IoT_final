@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Activity,
+  Bot,
   History,
   LayoutDashboard,
   LogOut,
@@ -20,6 +21,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/": "Дашборд мониторинга",
   "/measurements": "История замеров",
   "/profile": "Профиль и биометрия",
+  "/chat": "Чат с AI-ассистентом",
 };
 
 export function Layout({ children, onOpenNewMeasurement }: LayoutProps) {
@@ -79,6 +81,14 @@ export function Layout({ children, onOpenNewMeasurement }: LayoutProps) {
           >
             <UserIcon size={18} />
             Профиль и биометрия
+          </NavLink>
+          <NavLink
+            to="/chat"
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Bot size={18} />
+            Чат с ботом
           </NavLink>
         </nav>
 
