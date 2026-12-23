@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ArrhythmiaBadge, BPBadge } from "../components/BPBadge";
 import { BPChart } from "../components/BPChart";
+import { CuffMonitorCard } from "../components/CuffMonitorCard";
 import { useAuth } from "../context/AuthContext";
 import type { MeasurementListItem } from "../types/api";
 import {
@@ -79,6 +80,8 @@ export function DashboardPage({
           </Link>
         </div>
       )}
+
+      <CuffMonitorCard />
 
       <section className="kpi-grid">
         <div className="kpi-card">
