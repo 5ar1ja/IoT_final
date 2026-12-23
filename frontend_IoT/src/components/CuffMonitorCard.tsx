@@ -14,11 +14,15 @@ interface LiveDeviceState {
   status?: string;
 }
 
-const DEFAULT_DEVICE_IP = "192.168.137.29";
+const DEFAULT_DEVICE_IP = "192.168.137.50";
 
 export function CuffMonitorCard() {
   const [deviceIp, setDeviceIp] = useState(
-    () => localStorage.getItem("esp_device_ip") || DEFAULT_DEVICE_IP
+    () => {
+      const saved = localStorage.getItem("esp_device_ip");
+      if (!saved || saved === "192.168.137.29") return DEFAULT_DEVICE_IP;
+      return saved;
+    }
   );
   const [connected, setConnected] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
